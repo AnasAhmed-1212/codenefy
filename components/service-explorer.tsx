@@ -8,7 +8,7 @@ const groups: Record<ServiceCategory, { id: string; description: string }> = {
   Technology: { id: "technology", description: "Customer-facing products and the systems behind your operations." },
   "Engineering support": { id: "engineering-support", description: "Additional capacity and a working arrangement aligned with your team." },
   "Ecommerce & marketplaces": { id: "ecommerce-marketplaces", description: "Store setup, product presentation, and defined selling workflows." },
-  Creative: { id: "creative", description: "Purposeful videos and consistent visuals for the places your business shows up." },
+  Creative: { id: "creative", description: "Social media marketing, video, and design for the channels where your business shows up." },
 };
 
 export function ServiceExplorer() {

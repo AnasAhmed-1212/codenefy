@@ -9,7 +9,8 @@ import { resolve } from "node:path";
 // No customer information is sent to an external service.
 const manifest = JSON.parse(await readFile(".next/prerender-manifest.json", "utf8"));
 const pages = ["/", "/about", "/services", "/contact", "/privacy", "/terms", ...Object.keys(manifest.routes).filter(path => /^\/services\/[^/]+$/.test(path))];
-assert.equal(pages.length, 20, "Expected six main pages and fourteen service pages");
+assert.equal(pages.length, 21, "Expected six main pages and fifteen service pages");
+assert.ok(pages.includes("/services/social-media-marketing"));
 const nextCli = resolve("node_modules/next/dist/bin/next");
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const servers = [];

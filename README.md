@@ -1,6 +1,6 @@
 # Codenefy
 
-Full company website built with Next.js, TypeScript, Tailwind CSS, and reusable React components. Includes Home, About, Services, 14 detailed service pages, Contact, legal pages, and technical SEO.
+Full company website built with Next.js, TypeScript, Tailwind CSS, and reusable React components. Includes Home, About, Services, 15 detailed service pages, Contact, legal pages, and technical SEO.
 
 See [WEBSITE.md](./WEBSITE.md) for content editing, production configuration, SEO, and enquiry delivery. Copy `.env.example` to `.env.local` and set your real domain and verified business contact details before launch.
 

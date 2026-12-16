@@ -10,7 +10,7 @@ After building, run `node scripts/verify-site.mjs` for route and enquiry smoke c
 
 ## Pages and content
 
-Home, About, Services, Contact, Privacy Policy, Terms of Use, and 14 detailed service pages are included. Edit `lib/services.ts` to change descriptions or add a service. Its typed data powers the directory, cards, detail pages, contact choices, metadata, and sitemap. Shared UI is in `components/`; `lib/site.ts` contains brand and process information. No projects, testimonials, statistics, partnerships, or office addresses have been invented.
+Home, About, Services, Contact, Privacy Policy, Terms of Use, and 15 detailed service pages are included. Edit `lib/services.ts` to change descriptions or add a service. Its typed data powers the directory, cards, detail pages, contact choices, metadata, and sitemap. Shared UI is in `components/`; `lib/site.ts` contains brand and process information. No projects, testimonials, statistics, partnerships, or office addresses have been invented.
 
 ## Launch configuration
 

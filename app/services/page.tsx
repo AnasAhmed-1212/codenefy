@@ -5,7 +5,7 @@ import { CTA } from "@/components/cta";
 import { Process } from "@/components/process";
 import { createMetadata } from "@/lib/seo";
 
-export const metadata = createMetadata("Our Services", "Explore Codenefy's software development, AI, cloud, engineering outsourcing, Shopify, WordPress, marketplace support, video editing, and graphic design services.", "/services");
+export const metadata = createMetadata("Our Services", "Explore Codenefy's software development, AI, cloud, engineering outsourcing, Shopify, WordPress, marketplace support, social media marketing, video editing, and graphic design services.", "/services");
 
 export default function ServicesPage() {
   return <><PageHero eyebrow="Our services" title="The right expertise for your next move." description="Technology, engineering support, ecommerce, and creative services. Explore the capabilities we can bring together around your business needs." breadcrumbs={[{ label: "Services" }]} />

@@ -240,6 +240,25 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "social-media-marketing", title: "Social Media Marketing", shortTitle: "Social media marketing", category: "Creative", icon: "users",
+    description: "Plan what to publish, create content for your channels, and measure what works.",
+    headline: "Give your social content a clear plan.",
+    intro: "Build a consistent social presence with a content plan, campaign creative, and reporting tied to your business goals.",
+    overview: "We start with your audience, channels, and existing content. Together, we agree on what to publish, who approves it, and how to measure progress across the channels in scope.",
+    offerings: [
+      { title: "Content strategy and calendars", description: "Define content themes, formats, and a publishing schedule around your audience and upcoming campaigns." },
+      { title: "Social content and campaigns", description: "Create agreed post copy, graphics, and short-form video assets, with a review process for your team." },
+      { title: "Performance reporting", description: "Review agreed measures such as reach, engagement, and clicks, and use the findings to shape future content." },
+      { title: "Paid social support", description: "Plan campaign creative, audience tests, and reporting for selected paid social campaigns when included in the engagement." },
+    ],
+    deliverables: ["Channel and audience brief", "Content calendar and agreed creative assets", "Publishing and approval workflow", "Performance summary and recommendations"],
+    faqs: [
+      { question: "Which social channels can you support?", answer: "We agree on channels such as Instagram, Facebook, LinkedIn, or TikTok based on your audience, goals, and the formats you can maintain." },
+      { question: "Can you publish posts for us?", answer: "Publishing can be included in the engagement. We agree on account access, approval timing, and who handles replies before work starts." },
+      { question: "Does the service include advertising spend?", answer: "Ad spend is budgeted separately. We agree on campaign scope, creative, and reporting before launch." },
+    ],
+  },
+  {
     slug: "video-editing", title: "Video Editing", shortTitle: "Video editing", category: "Creative", icon: "video",
     description: "Purposeful videos for your website, social channels, products, and business communication.",
     headline: "Raw footage. A clearer story.",

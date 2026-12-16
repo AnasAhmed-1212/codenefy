@@ -29,4 +29,5 @@ export const serviceBanners: Readonly<Partial<Record<string, StaticImageData>>> 
   dropshipping,
   "video-editing": videoEditing,
   "graphic-design": graphicDesign,
+  "social-media-marketing": graphicDesign,
 };

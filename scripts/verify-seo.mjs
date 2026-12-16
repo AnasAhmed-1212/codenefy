@@ -18,8 +18,8 @@ async function load(file, env = {}, dependencies = {}) {
 
 const serviceData = await load("lib/services.ts");
 const slugs = serviceData.services.map(service => service.slug);
-assert.equal(slugs.length, 14);
-assert.equal(new Set(slugs).size, 14);
+assert.equal(slugs.length, 15);
+assert.equal(new Set(slugs).size, 15);
 for (const service of serviceData.services) {
   assert.ok(service.description && service.headline && service.overview);
   assert.ok(service.offerings.length >= 3 && service.deliverables.length >= 3 && service.faqs.length >= 3);
@@ -38,8 +38,8 @@ for (const service of serviceData.services) {
 }
 const dependencies = { "@/lib/site": configuredSite, "@/lib/services": serviceData };
 const sitemap = (await load("app/sitemap.ts", {}, dependencies)).default();
-assert.equal(sitemap.length, 20);
-assert.equal(new Set(sitemap.map(item => item.url)).size, 20);
+assert.equal(sitemap.length, 21);
+assert.equal(new Set(sitemap.map(item => item.url)).size, 21);
 assert.ok(sitemap.every(item => item.url.startsWith(origin)));
 const robots = (await load("app/robots.ts", {}, dependencies)).default();
 assert.equal(robots.rules.allow, "/");
@@ -50,4 +50,4 @@ const unconfiguredDependencies = { ...dependencies, "@/lib/site": unconfiguredSi
 assert.equal((await load("app/sitemap.ts", {}, unconfiguredDependencies)).default().length, 0);
 assert.equal((await load("app/robots.ts", {}, unconfiguredDependencies)).default().rules.disallow, "/");
 assert.equal((await load("lib/site.ts", { NEXT_PUBLIC_SITE_URL: "invalid-domain" })).siteUrl, undefined);
-console.log("PASS: 14 complete services, unique URLs, production canonicals/social metadata, 20 sitemap entries, robots, and preview configuration.");
+console.log("PASS: 15 complete services, unique URLs, production canonicals/social metadata, 21 sitemap entries, robots, and preview configuration.");
