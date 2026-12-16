@@ -4,6 +4,7 @@ export type Offering = { title: string; description: string };
 export type FAQ = { question: string; answer: string };
 export type Service = {
   slug: string; title: string; shortTitle: string; category: ServiceCategory; icon: IconName;
+  cardIcon?: string;
   description: string; headline: string; intro: string; overview: string;
   offerings: Offering[]; deliverables: string[]; faqs: FAQ[];
 };
@@ -13,6 +14,7 @@ export const categories: ServiceCategory[] = ["Technology", "Engineering support
 export const services: Service[] = [
   {
     slug: "web-development", title: "Web Development", shortTitle: "Web development", category: "Technology", icon: "code",
+    cardIcon: "web-development.svg",
     description: "Websites, portals, and custom applications built around your customers and the way your business works.",
     headline: "Your next big idea. Built for the web.",
     intro: "Turn your website into a useful part of your business. We develop responsive web experiences that help customers take action and teams work effectively.",
@@ -32,6 +34,7 @@ export const services: Service[] = [
   },
   {
     slug: "custom-software", title: "Custom Software Development", shortTitle: "Custom software", category: "Technology", icon: "layers",
+    cardIcon: "custom-software.svg",
     description: "Business software that connects your data, people, and workflows. Designed for how you operate.",
     headline: "Software that works the way you do.",
     intro: "Bring important processes into one purpose-built system. We help shape software around the information, permissions, and workflows your people need.",
@@ -51,6 +54,7 @@ export const services: Service[] = [
   },
   {
     slug: "artificial-intelligence", title: "Artificial Intelligence", shortTitle: "Artificial intelligence", category: "Technology", icon: "sparkles",
+    cardIcon: "artificial-intelligence.svg",
     description: "Practical AI tools and agents for content, information, and defined business workflows.",
     headline: "Give your business a practical AI advantage.",
     intro: "Start with a real task, suitable data, and a clear review process. We explore AI solutions that support the way your business works.",
@@ -70,6 +74,7 @@ export const services: Service[] = [
   },
   {
     slug: "mobile-app-development", title: "Mobile App Development", shortTitle: "Mobile apps", category: "Technology", icon: "mobile",
+    cardIcon: "mobile-apps.svg",
     description: "iOS, Android, and cross-platform experiences that keep customers and teams connected.",
     headline: "Put your next idea in their hands.",
     intro: "Build a mobile experience around your users. Choose an iOS, Android, or cross-platform approach based on the features and maintenance your app needs.",
@@ -89,6 +94,7 @@ export const services: Service[] = [
   },
   {
     slug: "cloud-services", title: "Cloud Services", shortTitle: "Cloud services", category: "Technology", icon: "cloud",
+    cardIcon: "cloud-services.svg",
     description: "Cloud application development, migration, and operational support shaped around your setup.",
     headline: "A clearer path to the cloud.",
     intro: "Support your digital operations with a cloud approach that fits your applications, access requirements, and ongoing needs.",
@@ -108,6 +114,7 @@ export const services: Service[] = [
   },
   {
     slug: "engineering-outsourcing", title: "Engineering Outsourcing", shortTitle: "Engineering outsourcing", category: "Engineering support", icon: "users",
+    cardIcon: "engineering-outsourcing.svg",
     description: "Additional engineering capacity that works alongside your team, priorities, and delivery process.",
     headline: "Extend your team. Keep your direction.",
     intro: "Bring additional software engineering support into your business without losing sight of your product goals and existing workflow.",
@@ -127,6 +134,7 @@ export const services: Service[] = [
   },
   {
     slug: "shopify", title: "Shopify Services", shortTitle: "Shopify", category: "Ecommerce & marketplaces", icon: "bag",
+    cardIcon: "shopify-store.svg",
     description: "Store setup, customization, product organization, and integrations for your selling process.",
     headline: "Your products. A store that fits.",
     intro: "Build a Shopify storefront with clear navigation, organized products, and a shopping journey shaped around your customers.",
@@ -146,6 +154,7 @@ export const services: Service[] = [
   },
   {
     slug: "wordpress", title: "WordPress Services", shortTitle: "WordPress", category: "Ecommerce & marketplaces", icon: "globe",
+    cardIcon: "wordpress-website.svg",
     description: "Business websites, manageable content, and ecommerce functionality where your business needs it.",
     headline: "A website your team can make their own.",
     intro: "Create a WordPress website that communicates clearly and gives your team a practical way to manage its content.",
@@ -165,6 +174,7 @@ export const services: Service[] = [
   },
   {
     slug: "amazon", title: "Amazon Marketplace Support", shortTitle: "Amazon", category: "Ecommerce & marketplaces", icon: "box",
+    cardIcon: "amazon-marketplace.svg",
     description: "Support for seller workflows, product listings, catalog organization, and store content.",
     headline: "Bring structure to your Amazon presence.",
     intro: "Organize your product information and seller workflows with marketplace support tailored to your business and the platform's requirements.",
@@ -184,6 +194,7 @@ export const services: Service[] = [
   },
   {
     slug: "ebay", title: "eBay Marketplace Support", shortTitle: "eBay", category: "Ecommerce & marketplaces", icon: "bag",
+    cardIcon: "ebay-listings.svg",
     description: "Store setup, listing structure, product information, and defined marketplace operations.",
     headline: "Make your eBay catalog easier to manage.",
     intro: "Present your products clearly and bring consistency to your eBay store with support shaped around your catalog and operations.",
@@ -203,6 +214,7 @@ export const services: Service[] = [
   },
   {
     slug: "etsy", title: "Etsy Marketplace Support", shortTitle: "Etsy", category: "Ecommerce & marketplaces", icon: "pen",
+    cardIcon: "etsy-handmade.svg",
     description: "Shop presentation, product listings, and content for businesses with eligible products.",
     headline: "Give your craft a clear digital home.",
     intro: "Shape your Etsy shop around your products and brand with thoughtful presentation, organized listings, and clear product content.",
@@ -222,6 +234,7 @@ export const services: Service[] = [
   },
   {
     slug: "dropshipping", title: "Dropshipping Support", shortTitle: "Dropshipping", category: "Ecommerce & marketplaces", icon: "box",
+    cardIcon: "dropshipping.svg",
     description: "Storefront setup, organized catalogs, supplier connections, and defined order workflows.",
     headline: "Connect your storefront and selling process.",
     intro: "Plan the technical setup behind your dropshipping business with clear supplier connections and operational responsibilities.",
@@ -260,6 +273,7 @@ export const services: Service[] = [
   },
   {
     slug: "video-editing", title: "Video Editing", shortTitle: "Video editing", category: "Creative", icon: "video",
+    cardIcon: "video-editing.svg",
     description: "Purposeful videos for your website, social channels, products, and business communication.",
     headline: "Raw footage. A clearer story.",
     intro: "Turn your footage into videos that communicate your message. We shape the edit around the audience, channel, and purpose of the content.",
@@ -279,6 +293,7 @@ export const services: Service[] = [
   },
   {
     slug: "graphic-design", title: "Graphic Design", shortTitle: "Graphic design", category: "Creative", icon: "pen",
+    cardIcon: "graphic-design.svg",
     description: "Brand graphics, social content, marketing materials, and ecommerce visuals that communicate clearly.",
     headline: "Make your message look like you.",
     intro: "Build a consistent visual presence with design aligned to your identity, audience, and the places your business shows up.",

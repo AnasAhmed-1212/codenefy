@@ -19,7 +19,15 @@ let deliveryStatus = 200;
 
 async function startSite(port, webhook = "") {
   const child = spawn(process.execPath, [nextCli, "start", "--hostname", "127.0.0.1", "--port", String(port)], {
-    env: { ...process.env, CONTACT_WEBHOOK_URL: webhook, CONTACT_WEBHOOK_SECRET: "" }, stdio: ["ignore", "pipe", "pipe"],
+    env: {
+      ...process.env,
+      ZOHO_SMTP_HOST: "",
+      ZOHO_SMTP_USER: "",
+      ZOHO_SMTP_PASSWORD: "",
+      CONTACT_WEBHOOK_URL: webhook,
+      CONTACT_WEBHOOK_SECRET: "",
+    },
+    stdio: ["ignore", "pipe", "pipe"],
   });
   servers.push(child);
   let log = "";
@@ -99,7 +107,7 @@ try {
   const webhook = `http://127.0.0.1:${mock.address().port}`;
   const deliveryBase = await startSite(3102, webhook);
   assert.ok(!(await (await fetch(`${deliveryBase}/contact?service=web-development`)).text()).includes("Online enquiries are temporarily unavailable."), "Configured delivery must enable the contact form at runtime");
-  const accepted = await post(deliveryBase, enquiry, 200);
+  const accepted = await post(deliveryBase, enquiry, 200, { Origin: deliveryBase });
   assert.equal(accepted.success, true);
   deliveryStatus = 500;
   const rejected = await post(deliveryBase, enquiry, 502);

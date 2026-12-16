@@ -1,0 +1,62 @@
+.card {
+  --icon-green: #53ee18;
+  --active-green: #2b6e14;
+  background-image: radial-gradient(ellipse at top left, #53ee180d, transparent 62%);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.icon {
+  display: block;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  color: var(--icon-green);
+  border: 1px solid #53ee1873;
+  background:
+    radial-gradient(ellipse at top left, #53ee184d, transparent 70%),
+    linear-gradient(#1a1a1a, #070707);
+}
+
+.action {
+  transition: color 200ms ease;
+}
+
+.arrow {
+  transition: transform 200ms ease;
+}
+
+.card:is(:hover, :focus-visible) {
+  background-color: #fafff7;
+  border-color: #75ad60;
+  box-shadow: 0 12px 24px -16px #26631259;
+}
+
+.card:is(:hover, :focus-visible) .icon {
+  box-shadow: 0 0 0 1px var(--icon-green), 0 4px 18px #53ee1852;
+}
+
+.card:is(:hover, :focus-visible) .action {
+  color: var(--active-green);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-3px);
+  }
+
+  .card:is(:hover, :focus-visible) .icon {
+    transform: scale(1.06);
+  }
+
+  .card:is(:hover, :focus-visible) .arrow {
+    transform: translateX(4px);
+  }
+}

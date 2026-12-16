@@ -22,15 +22,18 @@ Copy `.env.example` to `.env.local` and set the real domain, verified email, and
 
 ## Enquiry delivery
 
-Set `CONTACT_WEBHOOK_URL` to an HTTPS enquiry-delivery endpoint you control or select. `CONTACT_WEBHOOK_SECRET` optionally adds an `Authorization: Bearer ...` header. HTTP is permitted only for localhost delivery testing.
+The contact page handles all project enquiries, including enquiries started from service pages. To deliver them through Zoho Mail, set the following values in `.env.local` for development and in your hosting provider’s environment for production.
 
-The contact page checks delivery availability on each request, so the enabled state matches the server configuration. Restart the server after changing server environment settings. Public contact details and the domain still require a rebuild.
+1. If needed, add and verify the brand domain in Zoho Mail, create the mailbox, and configure mail delivery using the records Zoho provides. [Zoho Mail domain setup](https://www.zoho.com/mail/help/adminconsole/email-hosting-setup.html)
+2. Set `ZOHO_SMTP_HOST` to the outgoing server shown in your mailbox settings. Set `ZOHO_SMTP_PORT` to `465` for TLS or `587` for STARTTLS. [Zoho Mail SMTP settings](https://www.zoho.com/mail/help/zoho-smtp.html)
+3. Set `ZOHO_SMTP_USER` to the full branded mailbox address and `ZOHO_SMTP_PASSWORD` to the app password you generate in Zoho Accounts. Keep the password in the server environment. [Zoho app passwords](https://www.zoho.com/mail/help/adminconsole/two-factor-authentication.html)
+4. Set `CONTACT_TO_EMAIL` if enquiries should go to a different inbox. It defaults to `ZOHO_SMTP_USER`. Set `NEXT_PUBLIC_CONTACT_EMAIL` if you also want to display your address on the site.
 
-The server posts JSON fields: `name`, `email`, `company`, `country`, `phone`, `service`, `details`, `timeline`, `budget`, `serviceName`, `source`, and `submittedAt`. The endpoint must accept the enquiry and return a 2xx response. It must not return success if it has discarded the enquiry.
+Enquiry emails use the authenticated Zoho mailbox as the sender and the visitor’s email as the reply address. Restart the server after changing SMTP settings. Rebuild the site after changing public settings. Submit a test enquiry and confirm that it arrives and that Reply opens a message addressed to the visitor.
 
-Submission checks required fields, email, valid service, lengths, JSON format, a honeypot, and browser origin. Delivery uses a 10-second timeout, does not follow redirects, and keeps credentials on the server. The website does not persist enquiry records. Success appears only when the configured endpoint accepts the submission; missing configuration or failed delivery never shows a success message. Without the endpoint, the form displays an availability message and disables submission.
+The form validates input and reports success after the delivery service accepts it. When neither delivery method is configured, submission is disabled. The website does not persist enquiry records.
 
-Use a delivery service with suitable spam/rate controls for the live site. No delivery provider or business email has been invented. Confirm delivery and reply handling before launch.
+Existing deployments can continue using `CONTACT_WEBHOOK_URL` and optional `CONTACT_WEBHOOK_SECRET`. When SMTP is configured it takes precedence. The webhook accepts enquiry JSON over HTTPS and should return a 2xx response only after acceptance. HTTP is permitted for localhost testing.
 
 ## SEO and accessibility
 
